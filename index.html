@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mostafa Main Uddin | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CORE STYLES --- */
+        :root { --bg-color: #0f172a; --card-bg: rgba(255, 255, 255, 0.05); --accent: #38bdf8; --text-main: #f1f5f9; --text-secondary: #94a3b8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
+        .glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(56,189,248,0.1) 0%, rgba(0,0,0,0) 70%); border-radius: 50%; top: -200px; right: -200px; z-index: -1; }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 10%; backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; margin-left: 2rem; transition: 0.3s; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--accent); }
+
+        header { min-height: 85vh; display: flex; align-items: center; padding: 0 10%; }
+        .hero-content { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 4rem; }
+        .hero-text { flex: 1; }
+        .hero-image-container { flex: 0 0 350px; position: relative; }
+        
+        .profile-photo { width: 100%; height: auto; border-radius: 20px; border: 3px solid rgba(56,189,248,0.5); box-shadow: 0 0 30px rgba(56,189,248,0.2); transform: rotate(3deg); transition: transform 0.3s ease; object-fit: cover; aspect-ratio: 3/4; background-color: #1e293b; }
+        .hero-image-container:hover .profile-photo { transform: rotate(0deg) scale(1.02); }
+
+        h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 1rem; }
+        .highlight { color: var(--accent); font-weight: 600; margin-bottom: 10px; display: block; }
+        .subtitle { font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin-bottom: 2rem; }
+        
+        /* BUTTON STYLES */
+        .btn-container { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .cta-btn { padding: 12px 30px; background: transparent; border: 2px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600; border-radius: 5px; transition: 0.3s; display: inline-block; }
+        .cta-btn:hover { background: var(--accent); color: var(--bg-color); box-shadow: 0 0 20px rgba(56,189,248,0.4); }
+        /* CV Button Style */
+        .cv-btn { padding: 12px 30px; background: var(--accent); border: 2px solid var(--accent); color: var(--bg-color); text-decoration: none; font-weight: 600; border-radius: 5px; transition: 0.3s; display: inline-block; }
+        .cv-btn:hover { background: transparent; color: var(--accent); box-shadow: 0 0 20px rgba(56,189,248,0.4); }
+
+        .section { padding: 5rem 10%; }
+        .section-title { font-size: 2rem; margin-bottom: 3rem; border-left: 5px solid var(--accent); padding-left: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        .card { background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); transition: transform 0.3s ease; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .card p { color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+        .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tag { font-size: 0.8rem; padding: 5px 12px; background: rgba(56,189,248,0.1); color: var(--accent); border-radius: 20px; }
+
+        .category-header { font-size: 1.5rem; color: var(--text-main); margin: 3rem 0 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .category-header i { color: var(--accent); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .gallery-item { position: relative; border-radius: 15px; overflow: hidden; height: 200px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); background-color: #1e293b; transition: transform 0.3s ease; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .gallery-item:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        .lightbox { display: none; position: fixed; z-index: 1000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 0 50px rgba(56,189,248,0.3); }
+        .close-btn { position: absolute; top: 20px; right: 30px; color: white; font-size: 3rem; cursor: pointer; }
+
+        footer { text-align: center; padding: 4rem 10%; background: rgba(0,0,0,0.2); margin-top: 4rem; }
+        
+        /* SOCIAL LINK STYLES */
+        .social-links { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+        .social-icon { 
+            font-size: 1.8rem; 
+            color: var(--text-secondary); 
+            transition: 0.3s; 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .social-icon:hover { color: #fff; background: var(--accent); transform: translateY(-5px); box-shadow: 0 0 15px var(--accent); }
+
+        @media (max-width: 768px) { nav { padding: 1.5rem 5%; } .section { padding: 3rem 5%; } header { padding-top: 3rem; padding-bottom: 3rem; } .hero-content { flex-direction: column-reverse; text-align: center; } .hero-image-container { flex: 0 0 auto; width: 220px; } h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="glow"></div>
+
+    <nav>
+        <div class="logo">Mostafa Main Uddin</div>
+        <div class="nav-links">
+            <a href="#projects">Work</a>
+            <a href="#gallery">Gallery</a>
+            <a href="cv.pdf" target="_blank">Resume</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="highlight">Hello, I am</span>
+                <h1>Mostafa Main<br>Uddin</h1>
+                <p class="subtitle">Passionate about technology and innovation. Always learning, always improving.</p>
+                
+                <div class="btn-container">
+                    <a href="cv.pdf" target="_blank" class="cv-btn"><i class="fas fa-file-download"></i> Download CV</a>
+                    <a href="#contact" class="cta-btn">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <img src="profile.jpg" alt="Profile" class="profile-photo" onerror="this.src='https://placehold.co/400x500/0f172a/38bdf8?text=Add+profile.jpg';">
+            </div>
+        </div>
+    </header>
+
+    <section id="projects" class="section">
+        <h2 class="section-title">Featured Work</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>MonBondhu</h3>
+                <p>A community health navigator application designed for rural Bangladesh.</p>
+                <div class="tags"><span class="tag">App Development</span><span class="tag">Healthcare</span></div>
+            </div>
+            <div class="card">
+                <h3>Adaptive CCTV Compression</h3>
+                <p>Intelligent compression system utilizing Dynamic Region of Interest (ROI) control.</p>
+                <div class="tags"><span class="tag">Computer Vision</span><span class="tag">Research</span></div>
+            </div>
+            <div class="card">
+                <h3>FIFA Dataset Analysis</h3>
+                <p>Predicting player performance and market value trends using Python ML models.</p>
+                <div class="tags"><span class="tag">Python</span><span class="tag">ML</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <h2 class="section-title">Gallery & Achievements</h2>
+        
+        <h3 class="category-header"><i class="fas fa-certificate"></i> Certificates</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="cert1.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="cert2.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="cert3.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="cert4.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="cert5.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="cert6.jpg" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+
+        <h3 class="category-header"><i class="fas fa-running"></i> Sports</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="sport1.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="sport2.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="sport3.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="sport4.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="sport5.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="sport6.jpg" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+
+        <h3 class="category-header"><i class="fas fa-trophy"></i> Achievements</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="award1.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="award2.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="award3.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="award4.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="award5.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="award6.jpg" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+
+        <h3 class="category-header"><i class="fas fa-plane"></i> Travel</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="travel1.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="travel2.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="travel3.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="travel4.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="travel5.jpg" onerror="this.parentElement.style.display='none'"></div>
+            <div class="gallery-item" onclick="openLightbox(this)"><img src="travel6.jpg" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Let's Connect</h2>
+        <div class="social-links">
+            
+            <a href="https://www.facebook.com/share/1CCfPBat9C/?mibextid=wwXIfr" target="_blank" class="social-icon">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="https://wa.me/qr/LWLQAR7EAA3UJ1" target="_blank" class="social-icon">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/mostafa-main-uddin-68475a296?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://github.com/mostafa-1017" target="_blank" class="social-icon">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="mailto:mostafasiyam29@gmail.com" class="social-icon">
+                <i class="fas fa-envelope"></i>
+            </a>
+
+        </div>
+        <p style="margin-top: 3rem; font-size: 0.8rem; color: #475569;">© 2026 Mostafa Main Uddin.</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img id="lightbox-img" src="" alt="Full Screen">
+    </div>
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        function openLightbox(element) { const img = element.querySelector('img'); lightboxImg.src = img.src; lightbox.style.display = 'flex'; }
+        function closeLightbox() { lightbox.style.display = 'none'; }
+        document.addEventListener('keydown', function(event) { if (event.key === "Escape") { closeLightbox(); } });
+    </script>
+</body>
+</html>
